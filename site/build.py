@@ -22,13 +22,13 @@ store_url = "https://chromewebstore.google.com/detail/fnikidjfogfllkinoahanihodd
 ext_version = json.loads((root.parent / "extension/manifest.json").read_text())["version"]
 
 # Browsers. url=None means the store listing isn't live yet ("Coming soon").
-# Edge, Brave, Arc, Opera and Vivaldi install straight from the Chrome Web Store today.
+# Edge, Brave, Opera, Vivaldi and Ecosia install straight from the Chrome Web Store today.
 BROWSERS = [
     # key,      name,               where,                                  url
     ("chrome",  "Chrome",           "Chrome Web Store",                     store_url),
     ("edge",    "Microsoft Edge",   "Chrome Web Store",                     store_url),
     ("brave",   "Brave",            "Chrome Web Store",                     store_url),
-    ("arc",     "Arc",              "Chrome Web Store",                     store_url),
+    ("ecosia",  "Ecosia",           "Chrome Web Store",                     store_url),
     ("opera",   "Opera",            "Chrome Web Store",                     store_url),
     ("vivaldi", "Vivaldi",          "Chrome Web Store",                     store_url),
     ("firefox", "Firefox",          "Firefox Add-ons",                      None),
