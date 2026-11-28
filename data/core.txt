@@ -246,3 +246,10 @@ pagesix.com
 variety.com
 hollywoodreporter.com
 deadline.com
+
+# Brazil (news sections of portals that are excluded as a whole)
+g1.globo.com
+oglobo.globo.com
+valor.globo.com
+noticias.uol.com.br
+folha.uol.com.br

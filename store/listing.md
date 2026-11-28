@@ -17,7 +17,7 @@ Blocks news sites so headlines don't ruin your day. Snooze anytime, allow the si
 
 No news is good news.
 
-NoNews blocks 5,500+ news sites so headlines can't hijack your day. Click a link to a news site and you'll see a calm NoNews page instead of the headline, before a single article loads.
+NoNews blocks 17,700+ news sites so headlines can't hijack your day. Click a link to a news site and you'll see a calm NoNews page instead of the headline, before a single article loads.
 
 Still need to get through? You're always in control:
 • Close the tab or go back
