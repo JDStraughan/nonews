@@ -21,6 +21,39 @@ site_count = f"{(len(blocklist) // 100) * 100:,}"  # e.g. "5,500"
 store_url = "https://chromewebstore.google.com/detail/fnikidjfogfllkinoahanihoddalbhil"
 ext_version = json.loads((root.parent / "extension/manifest.json").read_text())["version"]
 
+# Browsers. url=None means the store listing isn't live yet ("Coming soon").
+# Edge, Brave, Arc, Opera and Vivaldi install straight from the Chrome Web Store today.
+BROWSERS = [
+    # key,      name,               where,                                  url
+    ("chrome",  "Chrome",           "Chrome Web Store",                     store_url),
+    ("edge",    "Microsoft Edge",   "Chrome Web Store",                     store_url),
+    ("brave",   "Brave",            "Chrome Web Store",                     store_url),
+    ("arc",     "Arc",              "Chrome Web Store",                     store_url),
+    ("opera",   "Opera",            "Chrome Web Store",                     store_url),
+    ("vivaldi", "Vivaldi",          "Chrome Web Store",                     store_url),
+    ("firefox", "Firefox",          "Firefox Add-ons",                      None),
+    ("safari",  "Safari",           "Mac App Store",                        None),
+]
+logo = {k: (src / "_logos" / f"{k}.path").read_text().strip() for k, *_ in BROWSERS}
+
+def svg(key, size):
+    return (f'<svg class="logo" viewBox="0 0 24 24" width="{size}" height="{size}" aria-hidden="true" focusable="false">'
+            f'<path fill="currentColor" d="{logo[key]}"/></svg>')
+
+tiles = []
+for key, name, where, url in BROWSERS:
+    status = "Available now" if url else "Coming soon"
+    inner = (f'{svg(key, 40)}<span class="bt-name">{name}</span>'
+             f'<span class="bt-where">{where}</span><span class="bt-status">{status}</span>')
+    if url:
+        tiles.append(f'<li><a class="bt is-live" data-browser="{key}" href="{url}" rel="noopener">{inner}</a></li>')
+    else:
+        tiles.append(f'<li><div class="bt is-soon" data-browser="{key}">{inner}</div></li>')
+browser_grid = '<ul class="browser-grid">' + "".join(tiles) + "</ul>"
+browser_strip = ('<ul class="browser-strip" aria-label="Supported browsers">'
+                 + "".join(f'<li title="{name}{"" if url else " (coming soon)"}" class="{"" if url else "soon"}">{svg(key, 22)}<span class="sr">{name}{"" if url else " (coming soon)"}</span></li>'
+                           for key, name, where, url in BROWSERS) + "</ul>")
+
 partials = {name: (src / "_partials" / f"{name}.html").read_text() for name in ("header", "footer")}
 
 hashes = set()
@@ -30,7 +63,8 @@ for p in sorted(src.glob("*.html")):
         html = html.replace("{{" + name.upper() + "}}", body)
     html = (html.replace("{{SEAL}}", seal).replace("{{VERSION}}", version)
                 .replace("{{STORE_URL}}", store_url).replace("{{SITE_COUNT}}", site_count)
-                .replace("{{EXT_VERSION}}", ext_version))
+                .replace("{{EXT_VERSION}}", ext_version)
+                .replace("{{BROWSER_GRID}}", browser_grid).replace("{{BROWSER_STRIP}}", browser_strip))
     if "{{" in html:
         raise SystemExit(f"unreplaced placeholder in {p.name}")
     (pub / p.name).write_text(html)
