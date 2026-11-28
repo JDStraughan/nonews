@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Package extension/ for each store.
+
+  dist/nonews-chrome-<v>.zip   Chrome Web Store (also fine for Opera, Brave, Vivaldi, Ecosia)
+  dist/nonews-edge-<v>.zip     Microsoft Edge Add-ons (same build as Chrome)
+  dist/nonews-firefox-<v>.zip  Firefox Add-ons (AMO): event-page background + gecko settings
+  dist/firefox/                unpacked Firefox build (for web-ext run/lint)
+  dist/safari/                 unpacked Safari build (input for Xcode's safari-web-extension-converter)
+"""
+import json, pathlib, shutil, zipfile
+
+root = pathlib.Path(__file__).resolve().parent.parent
+src = root / "extension"
+dist = root / "dist"
+dist.mkdir(exist_ok=True)
+base = json.loads((src / "manifest.json").read_text())
+version = base["version"]
+
+
+def files():
+    for p in sorted(src.rglob("*")):
+        if p.is_file() and not p.name.startswith("."):
+            yield p
+
+
+def build(name, manifest):
+    out_dir = dist / name
+    if out_dir.exists():
+        shutil.rmtree(out_dir)
+    for p in files():
+        dest = out_dir / p.relative_to(src)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(p, dest)
+    (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    z = dist / f"nonews-{name}-{version}.zip"
+    with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
+        for p in sorted(out_dir.rglob("*")):
+            if p.is_file():
+                zf.write(p, p.relative_to(out_dir).as_posix())
+    print(f"{z.relative_to(root)}  ({z.stat().st_size // 1024} KB)")
+
+
+# Chrome and Edge: the manifest as written.
+build("chrome", base)
+build("edge", base)
+
+# Firefox: MV3 with an event page (Firefox has no extension service workers) and a fixed add-on ID.
+ff = json.loads(json.dumps(base))
+ff.pop("minimum_chrome_version", None)
+ff["background"] = {"scripts": ["background.js"], "type": "module"}
+ff["browser_specific_settings"] = {
+    "gecko": {
+        "id": "nonews@nonews.info",
+        "strict_min_version": "128.0",
+        "data_collection_permissions": {"required": ["none"]},
+    }
+}
+build("firefox", ff)
+
+# Safari: Safari 17+ supports service workers; drop Chrome-only keys.
+sf = json.loads(json.dumps(base))
+sf.pop("minimum_chrome_version", None)
+sf["browser_specific_settings"] = {"safari": {"strict_min_version": "17.0"}}
+build("safari", sf)
