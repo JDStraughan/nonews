@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blocked by NoNews</title>
+<link rel="icon" href="icons/icon32.png">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="blocked.css">
+</head>
+<body>
+<main class="page">
+  <header class="top">
+    <a class="wordmark" href="https://nonews.info/" target="_blank" rel="noopener">NoNews<span>No news is good news</span></a>
+  </header>
+
+  <section class="hero" aria-labelledby="h">
+    <p class="eyebrow">Headline dodged</p>
+    <h1 id="h">You were about to read the news.</h1>
+    <p class="lead">NoNews stopped <strong id="site" class="site">this site</strong> before it could take your attention. Close the tab and get back to your day.</p>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="close" type="button">Close this tab</button>
+      <button class="btn" id="back" type="button" hidden>Go back</button>
+    </div>
+  </section>
+
+  <section class="quote" aria-label="Why">
+    <blockquote>
+      <p>“Its obsession with the hurry of the day-to-day makes us less reflective thinkers.”</p>
+      <footer>Aaron Swartz, <a href="http://www.aaronsw.com/weblog/hatethenews" target="_blank" rel="noopener"><cite>I Hate the News</cite></a></footer>
+    </blockquote>
+  </section>
+
+  <section class="escape" aria-labelledby="escape-h">
+    <h2 id="escape-h">Really need it?</h2>
+    <div class="escape-grid">
+      <div>
+        <button class="link-btn" id="continue" type="button">Open <span class="site-inline">this site</span> for 10 minutes</button>
+        <p class="small muted">Just this site. NoNews keeps blocking everything else.</p>
+      </div>
+      <div>
+        <button class="link-btn" id="snooze" type="button">Snooze NoNews for 15 minutes</button>
+        <p class="small muted">Pauses all blocking, then turns back on by itself.</p>
+      </div>
+      <div>
+        <a id="options" href="options.html" target="_blank">Always allow sites you trust</a>
+        <p class="small muted">Manage your allow list in NoNews settings.</p>
+      </div>
+    </div>
+    <p class="small muted status" id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <footer class="foot small muted">
+    <span id="dodged"></span>
+    <span>Private by design: NoNews never sends your browsing anywhere.</span>
+  </footer>
+</main>
+<script type="module" src="blocked.js"></script>
+</body>
+</html>

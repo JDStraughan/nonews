@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site blocked | NoNews</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#003f5e">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="stylesheet" href="/styles.css?v={{VERSION}}">
+</head>
+<body>
+{{HEADER}}
+<main id="main" class="band band-white">
+  <div class="wrap prose">
+    <p class="eyebrow">Headline dodged</p>
+    <h1>You were about to read the news.</h1>
+    <p class="lead">You’re using the original 2013 version of NoNews. The new version is faster, completely private, and lets you snooze or allow sites right from the blocked page.</p>
+    <div class="cta-pair">
+      <a class="btn-solid" href="{{STORE_URL}}" rel="noopener">Get the new NoNews</a>
+      <a class="cta" id="continue" href="/" hidden>Continue to the site anyway <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</main>
+{{FOOTER}}
+<script>
+(function () {
+  var site = new URLSearchParams(location.search).get("site") || "";
+  if (!/^https?:\/\//i.test(site)) return;
+  var u;
+  try { u = new URL(site); } catch (e) { return; }
+  u.searchParams.set("nonews_bypass", "true");
+  var a = document.getElementById("continue");
+  a.href = u.href;
+  a.hidden = false;
+})();
+</script>
+</body>
+</html>

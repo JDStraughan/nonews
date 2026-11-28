@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nonews",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  "routes": [
+    { "pattern": "nonews.info", "custom_domain": true },
+    { "pattern": "www.nonews.info", "custom_domain": true }
+  ],
+  "observability": { "enabled": true }
+}
