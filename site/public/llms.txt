@@ -1,0 +1,25 @@
+# NoNews
+
+> NoNews ("No news is good news") is a free, private, open-source browser extension that blocks 17,700+ news sites and shows a calm page instead of the headline. Made by Jason Straughan (https://jdstraughan.com/). First released in 2013, rebuilt for Manifest V3 in 2026. Inspired by Aaron Swartz's essay "I Hate the News".
+
+## What it does
+- Blocks 17,786 news outlets and aggregators (national, local, business, international, tech) before the page loads.
+- Does not block search engines, email, social networks, Reddit, YouTube, Wikipedia, sports, or weather.
+- From the blocked page: close the tab, go back, open that one site for 10 minutes, or snooze NoNews for 15 minutes (1 hour from the toolbar).
+- Settings: always-allow list, extra-block list, and a "Is a site blocked?" lookup.
+
+## Privacy
+- Uses the browser's declarativeNetRequest rules; matching happens locally.
+- No servers, no accounts, no analytics, and no ads. Nothing you browse is sent anywhere.
+
+## Browsers
+- Chrome, Microsoft Edge, Brave, Opera, Vivaldi, and Ecosia (all via the Chrome Web Store). Firefox and Safari versions are coming.
+- Desktop only.
+
+## Links
+- Install: https://chromewebstore.google.com/detail/fnikidjfogfllkinoahanihoddalbhil
+- Website: https://nonews.info/
+- Is a site blocked?: https://nonews.info/check
+- Full blocklist: https://nonews.info/blocklist.txt
+- Privacy policy: https://nonews.info/privacy
+- Source code: https://github.com/JDStraughan/nonews

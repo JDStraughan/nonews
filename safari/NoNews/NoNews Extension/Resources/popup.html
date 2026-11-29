@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NoNews</title>
+<link rel="stylesheet" href="ui.css">
+<style>
+  body { width: 340px; }
+  .wrap { padding: 20px 20px 16px; }
+  header { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
+  .state { margin: 18px 0 4px; font: 600 1.7rem/1.1 var(--serif); color: var(--head); }
+  .state-sub { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #2e7d4f; margin-right: 8px; vertical-align: 3px; }
+  .snoozing .dot { background: #b7791f; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .row .btn { width: 100%; padding: 0 8px; letter-spacing: .1em; }
+  #wake { width: 100%; }
+  .stats { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); }
+  .stats strong { color: var(--head); font-weight: 500; }
+  nav { display: flex; justify-content: space-between; margin-top: 12px; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap" id="root">
+  <header>
+    <span class="wordmark">NoNews<span>No news is good news</span></span>
+  </header>
+  <p class="state" id="state"><span class="dot" aria-hidden="true"></span><span id="state-text">On</span></p>
+  <p class="state-sub" id="state-sub">News sites are blocked.</p>
+  <div id="perm" hidden>
+    <p class="state-sub">NoNews needs permission to redirect news sites. Without it, nothing gets blocked.</p>
+    <button class="btn btn-primary" id="grant" type="button" style="width:100%;margin-bottom:12px">Allow NoNews to work</button>
+  </div>
+  <div class="row" id="snooze-row">
+    <button class="btn" data-min="15" type="button">Snooze 15 min</button>
+    <button class="btn" data-min="60" type="button">Snooze 1 hour</button>
+  </div>
+  <button class="btn btn-primary" id="wake" type="button" hidden>Turn back on now</button>
+  <div class="stats">
+    <span><strong id="dodged">0</strong> headlines dodged</span>
+    <span><strong id="size">0</strong> sites on the list</span>
+  </div>
+  <nav>
+    <a href="options.html" target="_blank">Settings</a>
+    <a href="https://nonews.info/" target="_blank" rel="noopener">nonews.info</a>
+  </nav>
+</div>
+<script type="module" src="popup.js"></script>
+</body>
+</html>

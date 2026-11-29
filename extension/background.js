@@ -6,6 +6,13 @@ import { SNOOZE_ALARM, ALLOW_ALARM_PREFIX, BLOCK_RULE_ID, ALLOW_MINUTES, getSett
 
 let blocklistCache = null;
 
+// The Safari build (marked by its guard.js content script; see package.py) blocks
+// from inside the page instead of with declarativeNetRequest,
+// which Safari can't do reliably for this list: it matches requestDomains against
+// the current page (WebKit bug 289205), hangs on extensionPath redirects, and
+// rejects ~18k per-domain redirect rules.
+const NAV_BLOCKING = Boolean(chrome.runtime.getManifest().content_scripts);
+
 async function loadBlocklist() {
   if (!blocklistCache) {
     const res = await fetch(chrome.runtime.getURL("data/blocklist.json"));
@@ -16,29 +23,28 @@ async function loadBlocklist() {
 
 // Rebuild the single blocking rule from the bundled list plus the user's settings.
 async function syncRules() {
-  const [list, { allowlist, extra }, { snoozeUntil }] = await Promise.all([loadBlocklist(), getSettings(), getState()]);
+  const [list, { allowlist, extra }, { snoozeUntil }, passes] = await Promise.all([loadBlocklist(), getSettings(), getState(), activePasses()]);
   const existing = await chrome.declarativeNetRequest.getDynamicRules();
   const removeRuleIds = existing.map((r) => r.id);
   const snoozing = snoozeUntil > Date.now();
   const allow = new Set(allowlist);
-  const domains = [...new Set([...list, ...extra])].filter((d) => !allow.has(d));
+  const passed = (d) => passes.some((h) => h === d || h.endsWith("." + d) || d.endsWith("." + h));
+  const domains = [...new Set([...list, ...extra])].filter((d) => !allow.has(d) && !passed(d));
   const addRules = [];
   if (!snoozing && domains.length) {
-    const rule = {
-      id: BLOCK_RULE_ID,
-      priority: 1,
-      action: {
-        type: "redirect",
-        redirect: { regexSubstitution: chrome.runtime.getURL("blocked.html") + "#\\0" }
-      },
-      condition: {
-        regexFilter: "^https?://.*",
-        requestDomains: domains,
-        resourceTypes: ["main_frame"]
-      }
-    };
-    if (allowlist.length) rule.condition.excludedRequestDomains = allowlist;
-    addRules.push(rule);
+    const target = chrome.runtime.getURL("blocked.html") + "#\\0";
+    if (NAV_BLOCKING) {
+      // No rules: guard.js asks shouldBlock() on every page load.
+    } else {
+      const rule = {
+        id: BLOCK_RULE_ID,
+        priority: 1,
+        action: { type: "redirect", redirect: { regexSubstitution: target } },
+        condition: { regexFilter: "^https?://.*", requestDomains: domains, resourceTypes: ["main_frame"] }
+      };
+      if (allowlist.length) rule.condition.excludedRequestDomains = allowlist;
+      addRules.push(rule);
+    }
   }
   await chrome.declarativeNetRequest.updateDynamicRules({ removeRuleIds, addRules });
   await updateBadge(snoozing);
@@ -65,35 +71,75 @@ async function endSnooze() {
   await syncRules();
 }
 
-// Let one host through for a few minutes with a higher-priority session "allow" rule.
+// 10-minute passes live in storage as { host: expiresAt } and are left out of the
+// block rules by syncRules(). (A higher-priority "allow" rule would be simpler, but
+// Safari doesn't reliably honor DNR rule priority.)
+async function activePasses() {
+  const { passes = {} } = await chrome.storage.local.get("passes");
+  const now = Date.now();
+  return Object.keys(passes).filter((h) => passes[h] > now);
+}
+
 async function allowTemporarily(url) {
-  const host = hostOf(url);
+  const host = hostOf(url)?.replace(/^www\./, "");
   if (!host) throw new Error("Not a web address");
-  const rules = await chrome.declarativeNetRequest.getSessionRules();
-  const existing = rules.find((r) => r.condition.requestDomains?.[0] === host);
-  const id = existing ? existing.id : Math.max(1000, ...rules.map((r) => r.id)) + 1;
-  await chrome.declarativeNetRequest.updateSessionRules({
-    removeRuleIds: existing ? [id] : [],
-    addRules: [{
-      id,
-      priority: 2,
-      action: { type: "allow" },
-      condition: { requestDomains: [host], resourceTypes: ["main_frame"] }
-    }]
-  });
-  await chrome.alarms.create(ALLOW_ALARM_PREFIX + id, { delayInMinutes: ALLOW_MINUTES });
+  const { passes = {} } = await chrome.storage.local.get("passes");
+  passes[host] = Date.now() + ALLOW_MINUTES * 60_000;
+  await chrome.storage.local.set({ passes });
+  await chrome.alarms.create(ALLOW_ALARM_PREFIX + host, { delayInMinutes: ALLOW_MINUTES });
+  await syncRules();
   return host;
 }
 
+// Alarms don't reliably wake the worker in every browser (Safari in particular), so
+// timers are also enforced by reconcile(), which runs whenever the worker wakes:
+// it ends an expired snooze or 10-minute pass and restores blocking if the rules
+// have gone missing.
+async function isBlocking() {
+  if (NAV_BLOCKING) return true;
+  return (await chrome.declarativeNetRequest.getDynamicRules()).length > 0;
+}
+
+let reconciling = null;
+function reconcile() {
+  reconciling ??= (async () => {
+    const now = Date.now();
+    const { snoozeUntil = 0, passes = {} } = await chrome.storage.local.get(["snoozeUntil", "passes"]);
+    let resync = false;
+    const expired = Object.keys(passes).filter((h) => !(passes[h] > now));
+    if (expired.length) {
+      for (const h of expired) delete passes[h];
+      await chrome.storage.local.set({ passes });
+      resync = true;
+    }
+    if (snoozeUntil && snoozeUntil <= now) {
+      await chrome.storage.local.set({ snoozeUntil: 0 });
+      resync = true;
+    } else if (snoozeUntil <= now && !(await isBlocking())) {
+      resync = true;
+    }
+    if (!resync) return false;
+    const { count } = await syncRules();
+    return count > 0;
+  })().finally(() => { reconciling = null; });
+  return reconciling;
+}
+
 chrome.alarms.onAlarm.addListener(async (alarm) => {
-  if (alarm.name === SNOOZE_ALARM) {
-    await chrome.storage.local.set({ snoozeUntil: 0 });
-    await syncRules();
-  } else if (alarm.name.startsWith(ALLOW_ALARM_PREFIX)) {
-    const id = Number(alarm.name.slice(ALLOW_ALARM_PREFIX.length));
-    await chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds: [id] });
-  }
+  if (alarm.name === SNOOZE_ALARM || alarm.name.startsWith(ALLOW_ALARM_PREFIX)) await reconcile();
 });
+
+// A page load wakes the worker. If reconcile() had to restore blocking, reload the
+// tab so the restored rule applies to it.
+chrome.tabs.onUpdated.addListener(async (tabId, info) => {
+  if (info.status !== "loading") return;
+  if (await reconcile()) chrome.tabs.reload(tabId).catch(() => {});
+});
+
+reconcile();
+
+// A plain goodbye page on uninstall: no parameters, nothing about the user.
+try { chrome.runtime.setUninstallURL?.("https://nonews.info/goodbye"); } catch {}
 
 chrome.runtime.onInstalled.addListener(async ({ reason }) => {
   await syncRules();
@@ -108,6 +154,28 @@ chrome.storage.onChanged.addListener((changes, area) => {
   if (area === "sync" && (changes.allowlist || changes.extra)) syncRules();
 });
 
+// Page-guard blocking (Safari build). Everything is read fresh from storage, so it
+// works right after the worker wakes and doesn't depend on alarms having fired.
+let blockSet = null;
+async function shouldBlock(url) {
+  const host = hostOf(url).replace(/^www\./, "");
+  if (!host) return false;
+  const [{ allowlist, extra }, { snoozeUntil }, passes] = await Promise.all([getSettings(), getState(), activePasses()]);
+  if (snoozeUntil > Date.now()) return false;
+  blockSet ??= new Set(await loadBlocklist());
+  const listed = (d) => blockSet.has(d) || extra.includes(d);
+  const exempt = (d) => allowlist.includes(d) || passes.includes(d);
+  // Walk from the full host up to its registrable parts: news.google.com, google.com.
+  const parts = host.split(".");
+  let blocked = false;
+  for (let i = 0; i < parts.length - 1; i++) {
+    const d = parts.slice(i).join(".");
+    if (exempt(d)) return false;
+    if (listed(d)) blocked = true;
+  }
+  return blocked;
+}
+
 chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
   const handlers = {
     snooze: () => snooze(Math.min(Math.max(Number(msg.minutes) || 15, 1), 24 * 60)).then((until) => ({ until })),
@@ -119,10 +187,12 @@ chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
       return { dodged: dodged + 1 };
     },
     status: async () => {
+      await reconcile();
       const [{ snoozeUntil, dodged }, list, { allowlist, extra }] = await Promise.all([getState(), loadBlocklist(), getSettings()]);
       return { snoozeUntil, snoozing: snoozeUntil > Date.now(), dodged, listSize: list.length, allowlist, extra };
     },
-    resync: () => syncRules()
+    resync: () => syncRules(),
+    check: async () => ({ block: NAV_BLOCKING && (await shouldBlock(msg.url)) })
   };
   const fn = handlers[msg?.type];
   if (!fn) return false;

@@ -1,0 +1,54 @@
+/* NoNews UI, built on the Jason Straughan brand system:
+   navy #003f5e, charcoal #404040, grey #cacac8, white; Cormorant + Montserrat; square corners, hairlines. */
+
+@font-face { font-family: "Cormorant"; src: url("fonts/Cormorant-500.woff2") format("woff2"); font-weight: 500; font-display: block; }
+@font-face { font-family: "Cormorant"; src: url("fonts/Cormorant-600.woff2") format("woff2"); font-weight: 600; font-display: block; }
+@font-face { font-family: "Montserrat"; src: url("fonts/Montserrat-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Montserrat"; src: url("fonts/Montserrat-500.woff2") format("woff2"); font-weight: 500; font-display: block; }
+
+:root {
+  --navy: #003f5e;
+  --charcoal: #404040;
+  --ink: #2b2b2b;
+  --muted: #5a5a5a;
+  --grey: #cacac8;
+  --mist: #eceeef;
+  --white: #ffffff;
+  --bg: var(--white);
+  --fg: var(--ink);
+  --head: var(--navy);
+  --rule: var(--grey);
+  --serif: "Cormorant", Garamond, "Times New Roman", serif;
+  --sans: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0f1d26; --fg: #e4e7e9; --head: #f2f4f5; --rule: #34495a; --muted: #a8b2b9; --mist: #162935; }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 16px/1.7 var(--sans); -webkit-font-smoothing: antialiased; font-synthesis: none; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; color: var(--head); line-height: 1.08; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+p { margin: 0 0 1em; }
+a { color: var(--head); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+.eyebrow { display: flex; align-items: center; gap: 12px; font: 500 11px/1.4 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin: 0 0 18px; }
+.eyebrow::before { content: ""; width: 36px; height: 1px; background: var(--head); flex: 0 0 auto; }
+
+/* Buttons: hairline text CTAs, plus one solid primary */
+.btn { appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border: 1px solid var(--head); background: transparent; color: var(--head); font: 500 12px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; cursor: pointer; text-decoration: none; border-radius: 0; }
+.btn:hover { background: color-mix(in srgb, var(--head) 8%, transparent); }
+.btn-primary { background: var(--navy); border-color: var(--navy); color: var(--white); }
+.btn-primary:hover { background: #00324b; }
+@media (prefers-color-scheme: dark) { .btn-primary { background: var(--white); border-color: var(--white); color: var(--navy); } .btn-primary:hover { background: #dfe5e8; } }
+.link-btn { appearance: none; background: none; border: 0; padding: 0; font: inherit; color: var(--head); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.rule { border: 0; border-top: 1px solid var(--rule); margin: 24px 0; }
+.wordmark { font: 600 22px/1 var(--serif); color: var(--head); letter-spacing: .03em; text-decoration: none; }
+.wordmark span { font: 500 9px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); display: block; margin-top: 5px; }
+
+[hidden] { display: none !important; }

@@ -1,0 +1,29 @@
+@font-face { font-family: "Cormorant"; src: url("fonts/Cormorant-600.woff2") format("woff2"); font-weight: 600; }
+@font-face { font-family: "Montserrat"; src: url("fonts/Montserrat-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Montserrat"; src: url("fonts/Montserrat-500.woff2") format("woff2"); font-weight: 500; }
+
+* { -webkit-user-select: none; -webkit-user-drag: none; cursor: default; box-sizing: border-box; }
+:root { color-scheme: light dark; --navy: #003f5e; --fg: #2b2b2b; --muted: #5a5a5a; --head: var(--navy); --bg: #ffffff; --rule: #cacac8; }
+@media (prefers-color-scheme: dark) { :root { --fg: #e4e7e9; --muted: #a8b2b9; --head: #f2f4f5; --bg: #0f1d26; --rule: #34495a; } }
+html { height: 100%; }
+body {
+    display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px;
+    margin: 0; padding: 0 48px; height: 100%; background: var(--bg); color: var(--fg);
+    font: 400 14px/1.6 "Montserrat", -apple-system, sans-serif; text-align: center;
+}
+img { margin-bottom: 4px; }
+h1 { margin: 0; font: 600 34px/1 "Cormorant", Georgia, serif; color: var(--head); letter-spacing: .02em; }
+.tag { margin: 0 0 8px; font-size: 10px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+p { margin: 0; max-width: 30em; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #b7791f; margin-right: 8px; vertical-align: 1px; }
+.dot.on { background: #2e7d4f; }
+button {
+    margin-top: 10px; min-height: 40px; padding: 0 20px; border: 1px solid var(--head); background: var(--navy); color: #fff;
+    font: 500 11px/1 "Montserrat", -apple-system, sans-serif; letter-spacing: .14em; text-transform: uppercase; cursor: pointer;
+}
+@media (prefers-color-scheme: dark) { button { background: #fff; color: var(--navy); border-color: #fff; } }
+.fine { margin-top: 6px; font-size: 11.5px; color: var(--muted); }
+
+body:not(.state-on, .state-off) :is(.state-on, .state-off) { display: none; }
+body.state-on :is(.state-off, .state-unknown) { display: none; }
+body.state-off :is(.state-on, .state-unknown) { display: none; }

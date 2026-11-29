@@ -21,3 +21,12 @@
 .status { min-height: 1.5em; margin-top: 16px; color: var(--head); }
 
 .foot { margin-top: auto; padding-top: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; border-top: 1px solid var(--rule); }
+
+/* "A project of Jason Straughan" footer, matching nonews.info */
+.maker { display: flex; align-items: center; gap: 20px; padding-top: 24px; margin-top: 24px; border-top: 1px solid var(--rule); }
+.maker .seal { color: var(--head); flex: 0 0 auto; line-height: 0; }
+.maker p { margin: 0 0 3px; }
+.maker-name { font: 600 1.2rem/1.2 var(--serif); color: var(--head); }
+.maker-cred { font: 500 10.5px/1.6 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px !important; }
+@media (max-width: 520px) { .maker { flex-direction: column; align-items: flex-start; } }
+.report { margin-top: 8px; }

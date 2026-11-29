@@ -9,6 +9,8 @@ const status = (msg) => { $("status").textContent = msg; };
 if (host) {
   const name = host.replace(/^www\./, "");
   $("site").textContent = name;
+  $("options").href = `options.html#allow=${encodeURIComponent(name)}`;
+  $("report").href = `https://github.com/JDStraughan/nonews/issues/new?title=${encodeURIComponent(`Wrongly blocked: ${name}`)}&body=${encodeURIComponent(`${name} isn't a news site. Why it shouldn't be blocked:\n\n`)}`;
   document.querySelectorAll(".site-inline").forEach((el) => { el.textContent = name; });
   document.title = `${name} blocked by NoNews`;
 }
@@ -16,6 +18,8 @@ if (host) {
 // Count this as a dodged headline (once per page load).
 send("dodged").then((r) => {
   if (r?.dodged) $("dodged").textContent = `${formatCount(r.dodged)} ${r.dodged === 1 ? "headline" : "headlines"} dodged so far.`;
+  // A quiet, local-only nudge once NoNews has clearly earned it.
+  if (r?.dodged >= 25) $("share").hidden = false;
 });
 
 if (history.length > 1) $("back").hidden = false;

@@ -73,11 +73,11 @@ for p in sorted(src.glob("*.html")):
 
 csp = "; ".join([
     "default-src 'self'",
-    "script-src 'self' https://static.cloudflareinsights.com " + " ".join(sorted(hashes)),
+    "script-src 'self' " + " ".join(sorted(hashes)),
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data:",
     "font-src 'self'",
-    "connect-src 'self' https://cloudflareinsights.com",
+    "connect-src 'self'",
     "base-uri 'self'",
     "form-action 'self'",
     "frame-ancestors 'none'",
@@ -90,5 +90,40 @@ headers = (src / "_headers").read_text().replace("/*\n", f"/*\n  Content-Securit
 for name in ("_redirects", "robots.txt", "sitemap.xml", "site.webmanifest"):
     if (src / name).exists():
         shutil.copy(src / name, pub / name)
+
+# The blocklist as a public, reusable asset (also powers /check).
+(pub / "blocklist.json").write_text(json.dumps({"count": len(blocklist), "domains": sorted(blocklist)}, separators=(",", ":")))
+(pub / "blocklist.txt").write_text(
+    f"# NoNews blocklist: {len(blocklist):,} news domains. https://nonews.info/\n"
+    "# Built from a curated list, Wikidata (CC0) and the UT1 'press' list (CC BY-SA 4.0). Source: https://github.com/JDStraughan/nonews\n"
+    + "\n".join(sorted(blocklist)) + "\n")
+
+# llms.txt for answer engines.
+(pub / "llms.txt").write_text(f"""# NoNews
+
+> NoNews ("No news is good news") is a free, private, open-source browser extension that blocks {site_count}+ news sites and shows a calm page instead of the headline. Made by Jason Straughan (https://jdstraughan.com/). First released in 2013, rebuilt for Manifest V3 in 2026. Inspired by Aaron Swartz's essay "I Hate the News".
+
+## What it does
+- Blocks {len(blocklist):,} news outlets and aggregators (national, local, business, international, tech) before the page loads.
+- Does not block search engines, email, social networks, Reddit, YouTube, Wikipedia, sports, or weather.
+- From the blocked page: close the tab, go back, open that one site for 10 minutes, or snooze NoNews for 15 minutes (1 hour from the toolbar).
+- Settings: always-allow list, extra-block list, and a "Is a site blocked?" lookup.
+
+## Privacy
+- Uses the browser's declarativeNetRequest rules; matching happens locally.
+- No servers, no accounts, no analytics, and no ads. Nothing you browse is sent anywhere.
+
+## Browsers
+- Chrome, Microsoft Edge, Brave, Opera, Vivaldi, and Ecosia (all via the Chrome Web Store). Firefox and Safari versions are coming.
+- Desktop only.
+
+## Links
+- Install: {store_url}
+- Website: https://nonews.info/
+- Is a site blocked?: https://nonews.info/check
+- Full blocklist: https://nonews.info/blocklist.txt
+- Privacy policy: https://nonews.info/privacy
+- Source code: https://github.com/JDStraughan/nonews
+""")
 
 print("built", version, "| list", site_count, "| ext", ext_version)

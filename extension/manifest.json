@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "NoNews: No News is Good News",
   "short_name": "NoNews",
-  "version": "1.0.0",
-  "description": "Blocks news sites so headlines don't ruin your day. Snooze anytime, allow the sites you trust. Private: nothing leaves your browser.",
+  "version": "1.1.0",
+  "description": "Blocks 17,700+ news sites and shows a calm page instead. Snooze anytime, allow sites you trust. Nothing leaves your browser.",
   "homepage_url": "https://nonews.info/",
   "minimum_chrome_version": "121",
   "icons": {

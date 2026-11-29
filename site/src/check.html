@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is a site blocked? NoNews site checker</title>
+<meta name="description" content="Look up any website and see whether NoNews blocks it. {{SITE_COUNT}}+ news sites are on the list; search, social, sports, and weather are not.">
+<link rel="canonical" href="https://nonews.info/check">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#003f5e" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1417" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="stylesheet" href="/styles.css?v={{VERSION}}">
+</head>
+<body>
+{{HEADER}}
+<main id="main" class="band band-white">
+  <article class="wrap prose">
+    <p class="eyebrow">Site checker</p>
+    <h1>Is a site blocked?</h1>
+    <p class="lead">Type any website to see whether NoNews blocks it. The lookup runs in your browser against the same list the extension uses.</p>
+    <form class="check-form" id="check-form" autocomplete="off">
+      <label class="sr" for="check-input">Website</label>
+      <input type="text" id="check-input" name="site" placeholder="e.g. nytimes.com" spellcheck="false" inputmode="url">
+      <button class="btn-solid" type="submit">Check</button>
+    </form>
+    <p class="check-result" id="check-result" role="status" aria-live="polite"></p>
+    <p class="fineprint">{{SITE_COUNT}}+ news sites are on the list. NoNews doesn’t block search engines, email, social networks, Reddit, YouTube, Wikipedia, sports, or weather. The full list is <a href="/blocklist.txt">one file</a>, free to reuse.</p>
+    <p style="margin-top:40px"><a class="cta" href="/#browsers">Get NoNews for your browser <span aria-hidden="true">→</span></a></p>
+  </article>
+</main>
+{{FOOTER}}
+<script>
+(function () {
+  var list = null, form = document.getElementById("check-form"), input = document.getElementById("check-input"), out = document.getElementById("check-result");
+  function norm(v) {
+    v = (v || "").trim().toLowerCase();
+    try { if (/^[a-z]+:\/\//.test(v)) v = new URL(v).hostname; } catch (e) {}
+    v = v.split("/")[0].split("?")[0].split("#")[0].replace(/^www\./, "").replace(/\.$/, "");
+    return /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(v) ? v : "";
+  }
+  function show(html) { out.innerHTML = html; }
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]; }); }
+  function check(d) {
+    var parts = d.split("."), hit = null;
+    for (var i = 0; i < parts.length - 1 && !hit; i++) { var c = parts.slice(i).join("."); if (list.has(c)) hit = c; }
+    var e = esc(d), issue = "https://github.com/JDStraughan/nonews/issues/new?title=";
+    if (hit) show("<strong>" + e + " is blocked</strong>" + (hit !== d ? " (via " + esc(hit) + ")" : "") + ". You can always allow it in NoNews settings. <a href=\"" + issue + encodeURIComponent("Wrongly blocked: " + d) + "\">Shouldn’t be on the list?</a>");
+    else show("<strong>" + e + " is not blocked.</strong> Want it gone? Add it under “Also block” in settings, or <a href=\"" + issue + encodeURIComponent("Missing site: " + d) + "\">suggest it for the list</a>.");
+    try { history.replaceState(null, "", "?site=" + encodeURIComponent(d)); } catch (e2) {}
+  }
+  function run() {
+    var d = norm(input.value);
+    if (!d) { show("Enter a website like example.com."); return; }
+    if (list) { check(d); return; }
+    show("Checking…");
+    fetch("/blocklist.json").then(function (r) { return r.json(); }).then(function (j) { list = new Set(j.domains); check(d); }, function () { show("The list didn’t load. Try again in a moment."); });
+  }
+  form.addEventListener("submit", function (e) { e.preventDefault(); run(); });
+  var q = new URLSearchParams(location.search).get("site");
+  if (q) { input.value = q; run(); }
+})();
+</script>
+</body>
+</html>

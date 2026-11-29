@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found | NoNews</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#003f5e">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#003f5e" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1417" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="stylesheet" href="/styles.css?v={{VERSION}}">
 </head>
@@ -16,7 +18,11 @@
     <p class="eyebrow">404</p>
     <h1>No news here either.</h1>
     <p class="lead">That page doesn’t exist. Everything about NoNews is on the home page.</p>
-    <p style="margin-top:32px"><a class="cta" href="/">Back to NoNews <span aria-hidden="true">→</span></a></p>
+    <div class="cta-pair">
+      <a class="btn-solid" href="/install">Add NoNews (free)</a>
+      <a class="cta" href="/">Back to NoNews <span aria-hidden="true">→</span></a>
+    </div>
+    <p class="fineprint">Looking for something specific? <a href="/#how">How it works</a> · <a href="/check">Is a site blocked?</a> · <a href="/privacy">Privacy</a></p>
   </div>
 </main>
 {{FOOTER}}

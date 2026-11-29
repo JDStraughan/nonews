@@ -3,3 +3,7 @@ node_modules
 .DS_Store
 dist/
 site/.wrangler/
+
+# Xcode build output
+safari/build/
+xcuserdata/

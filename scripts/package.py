@@ -23,7 +23,7 @@ def files():
             yield p
 
 
-def build(name, manifest):
+def build(name, manifest, extra=None):
     out_dir = dist / name
     if out_dir.exists():
         shutil.rmtree(out_dir)
@@ -32,6 +32,8 @@ def build(name, manifest):
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(p, dest)
     (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    for rel, text in (extra or {}).items():
+        (out_dir / rel).write_text(text)
     z = dist / f"nonews-{name}-{version}.zip"
     with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
         for p in sorted(out_dir.rglob("*")):
@@ -61,4 +63,7 @@ build("firefox", ff)
 sf = json.loads(json.dumps(base))
 sf.pop("minimum_chrome_version", None)
 sf["browser_specific_settings"] = {"safari": {"strict_min_version": "17.0"}}
+# Safari can't block this list reliably with declarativeNetRequest (see the comment at
+# the top of background.js), so its build blocks from a document_start content script.
+sf["content_scripts"] = [{"matches": ["http://*/*", "https://*/*"], "js": ["guard.js"], "run_at": "document_start"}]
 build("safari", sf)

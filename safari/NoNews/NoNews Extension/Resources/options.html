@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoNews settings</title>
+<link rel="icon" href="icons/icon32.png">
+<link rel="stylesheet" href="ui.css">
+<style>
+  .page { max-width: 760px; margin: 0 auto; padding: 32px 24px 48px; }
+  header { padding-bottom: 20px; border-bottom: 1px solid var(--rule); }
+  h1 { font-size: clamp(2.4rem, 5vw, 3.4rem); margin: 48px 0 12px; }
+  .lead { font-size: 17px; max-width: 36em; }
+  section { margin-top: 44px; }
+  h2 { font-size: 1.7rem; margin-bottom: 6px; }
+  form { display: flex; gap: 8px; margin: 16px 0 12px; }
+  input[type=text] { flex: 1; min-width: 0; min-height: 44px; padding: 0 14px; border: 1px solid var(--rule); background: transparent; color: var(--fg); font: 400 15px var(--sans); border-radius: 0; }
+  input[type=text]:focus { border-color: var(--head); outline: none; box-shadow: 0 0 0 1px var(--head); }
+  ul.domains { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  ul.domains li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
+  ul.domains li .link-btn { font-size: 13px; }
+  .empty { padding: 12px 0; color: var(--muted); font-size: 14px; border-bottom: 1px solid var(--rule); }
+  .msg { min-height: 1.4em; font-size: 13.5px; color: var(--head); }
+  .check { margin: 8px 0 0; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: 20px; }
+  .facts div { border-top: 1px solid var(--rule); padding-top: 12px; }
+  .facts strong { display: block; font: 600 2rem/1 var(--serif); color: var(--head); margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<main class="page">
+  <header><a class="wordmark" href="https://nonews.info/" target="_blank" rel="noopener">NoNews<span>No news is good news</span></a></header>
+
+  <p class="eyebrow" style="margin-top:48px">Settings</p>
+  <h1 style="margin-top:0">Make NoNews yours.</h1>
+  <p class="lead">NoNews blocks thousands of news sites out of the box. Allow the few you trust, or add the ones that still get to you.</p>
+
+  <section aria-labelledby="test-h">
+    <h2 id="test-h">Is a site blocked?</h2>
+    <form id="check-form">
+      <label class="sr" for="check-input" hidden>Website</label>
+      <input type="text" id="check-input" placeholder="e.g. nytimes.com" autocomplete="off" spellcheck="false" aria-label="Website to check">
+      <button class="btn" type="submit">Check</button>
+    </form>
+    <p class="msg check" id="check-msg" role="status" aria-live="polite"></p>
+  </section>
+
+  <section aria-labelledby="allow-h">
+    <h2 id="allow-h">Always allow</h2>
+    <p class="muted">Sites NoNews will never block, including their subdomains.</p>
+    <form data-list="allowlist">
+      <input type="text" placeholder="e.g. economist.com" autocomplete="off" spellcheck="false" aria-label="Site to always allow">
+      <button class="btn" type="submit">Allow</button>
+    </form>
+    <p class="msg" role="status" aria-live="polite"></p>
+    <ul class="domains" data-list="allowlist"></ul>
+  </section>
+
+  <section aria-labelledby="extra-h">
+    <h2 id="extra-h">Also block</h2>
+    <p class="muted">Sites that aren’t on the list but still ruin your day.</p>
+    <form data-list="extra">
+      <input type="text" placeholder="e.g. reddit.com" autocomplete="off" spellcheck="false" aria-label="Site to also block">
+      <button class="btn" type="submit">Block</button>
+    </form>
+    <p class="msg" role="status" aria-live="polite"></p>
+    <ul class="domains" data-list="extra"></ul>
+  </section>
+
+  <section aria-labelledby="about-h">
+    <h2 id="about-h">About</h2>
+    <div class="facts">
+      <div><strong id="size">0</strong><span class="small muted">news sites on the built-in list</span></div>
+      <div><strong id="dodged">0</strong><span class="small muted">headlines dodged on this computer</span></div>
+      <div><strong>0</strong><span class="small muted">bytes of your browsing sent anywhere</span></div>
+    </div>
+    <hr class="rule">
+    <p class="small muted">NoNews is free and open source. <a href="https://github.com/JDStraughan/nonews" target="_blank" rel="noopener">Source on GitHub</a> · <a href="https://nonews.info/privacy" target="_blank" rel="noopener">Privacy</a> · Version <span id="version"></span></p>
+  </section>
+</main>
+<script type="module" src="options.js"></script>
+</body>
+</html>

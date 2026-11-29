@@ -1,5 +1,5 @@
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-8JFaIPq5Nlk12pN0OuQip1DuEIWFp1wnvpveHzXAcTU=' 'sha256-kW6J8MBMY2/8W1WwFpaMKrpP4fknYAR7QFBflhRJjJg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-8JFaIPq5Nlk12pN0OuQip1DuEIWFp1wnvpveHzXAcTU=' 'sha256-FiEb6QEykSo8uusrfGyuEyoR/dAeHa2iQpWSonqI5Vw=' 'sha256-Lq8C6WFdtU4WIXfa6vZFfB9NeaIHXKTm21RwFuGwoxc=' 'sha256-eIUf8WAQkwwGhIPQ9k/m7Bq4WvqoZ4Cw6hGrb+rNVxk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()

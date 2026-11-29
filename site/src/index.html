@@ -3,18 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NoNews | A browser extension that blocks news sites</title>
-<meta name="description" content="NoNews is a free, private browser extension for Chrome, Edge, Brave and more that blocks {{SITE_COUNT}}+ news sites so headlines can’t hijack your day. Snooze it anytime. Allow the sites you trust.">
+<title>NoNews: Block news sites, get your attention back</title>
+<meta name="description" content="NoNews blocks {{SITE_COUNT}}+ news sites and shows a calm page instead. A free, private extension for Chrome, Edge, Brave, and more. Easy to snooze.">
 <link rel="canonical" href="https://nonews.info/">
-<meta name="theme-color" content="#003f5e">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#003f5e" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1417" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NoNews">
 <meta property="og:url" content="https://nonews.info/">
 <meta property="og:title" content="NoNews: No news is good news">
+<meta name="twitter:title" content="NoNews: No news is good news">
 <meta property="og:description" content="A free, private browser extension that blocks news sites so headlines can’t hijack your day.">
 <meta property="og:image" content="https://nonews.info/img/og-nonews.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NoNews: a calm page in place of the headline.">
+<meta name="twitter:description" content="A free, private browser extension that blocks {{SITE_COUNT}}+ news sites and shows a calm page instead.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
@@ -36,14 +41,77 @@
       "softwareVersion": "{{EXT_VERSION}}",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "author": { "@type": "Person", "name": "Jason Straughan", "url": "https://jdstraughan.com/" },
+      "isAccessibleForFree": true,
+      "sameAs": ["https://github.com/JDStraughan/nonews", "{{STORE_URL}}"],
       "description": "A free, private browser extension that blocks news sites so headlines can’t hijack your day."
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
-        { "@type": "Question", "name": "Does NoNews track what I browse?", "acceptedAnswer": { "@type": "Answer", "text": "No. NoNews works entirely inside your browser. It has no servers, no accounts and no analytics, and it never sends the sites you visit anywhere." } },
-        { "@type": "Question", "name": "Can I still read a blocked site?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. From the blocked page you can open that one site for 10 minutes, snooze NoNews for 15 minutes, or add the site to your allow list." } },
-        { "@type": "Question", "name": "Which browsers does NoNews work in?", "acceptedAnswer": { "@type": "Answer", "text": "Chrome, Microsoft Edge, Brave, Opera, Vivaldi and Ecosia today, all from the Chrome Web Store. Firefox and Safari versions are coming soon." } }
+        {
+          "@type": "Question",
+          "name": "Which sites does NoNews block?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "About {{SITE_COUNT}} news outlets and news aggregators: national, local, business, international, and tech news. It doesn’t block search engines, email, social networks, Reddit, YouTube, Wikipedia, sports, or weather. Want Reddit gone too? Add it under “Also block” in settings. To look up a specific site, use the site checker. The full list is on GitHub."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I still read a blocked site?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. On the blocked page, choose “Open for 10 minutes” to let just that site through, or snooze NoNews for 15 minutes (or an hour from the toolbar). To unblock a site for good, add it to your allow list in settings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if I actually need the news?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You’ll still hear about anything big. NoNews just stops the constant drip. Open one site for 10 minutes, snooze for 15 minutes or an hour, or always allow the one source you trust."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does NoNews track what I browse?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It has no servers, no accounts, and no analytics. Your browser does the matching locally, and the only things NoNews stores are your settings, snooze timer, 10-minute passes, and a count of headlines dodged. Read the privacy policy."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does Chrome say it can “read and change” site data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Chrome shows that warning for any extension that can redirect a page. NoNews uses it for one thing only: sending a blocked news page to the calm NoNews page instead. It doesn’t read or change the content of any site."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which browsers does NoNews work in?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Chrome, Microsoft Edge, Brave, Opera, Vivaldi, and Ecosia, all from the Chrome Web Store. Firefox and Safari versions are coming soon; watch releases on GitHub to hear when they ship. NoNews is for desktop browsers; phones don’t run extensions like this."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it really free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. No trial, no premium tier, no ads. NoNews is open source, and every line is on GitHub."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A site is blocked that shouldn’t be, or missing.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Add it to your own allow or block list in settings right away. Then let me know with an issue on GitHub so I can fix it for everyone."
+          }
+        }
       ]
     }
   ]
@@ -59,9 +127,9 @@
     <div class="hero-copy">
       <p class="eyebrow">A free browser extension</p>
       <h1 id="hero-h">No news is good news.</h1>
-      <p class="lead">NoNews blocks {{SITE_COUNT}}+ news sites so headlines can’t hijack your day. Snooze it when you need to. Allow the sites you trust. Nothing you browse ever leaves your computer.</p>
+      <p class="lead">NoNews blocks {{SITE_COUNT}}+ news sites and shows you a calm page instead. Calmer mornings, less doomscrolling, and your attention back where you want it. Free, private, and easy to snooze when you really need to know.</p>
       <div class="cta-pair">
-        <a class="btn-solid" data-cta="hero" href="{{STORE_URL}}" rel="noopener">Add to Chrome, it’s free</a>
+        <a class="btn-solid" data-cta="hero" href="{{STORE_URL}}" rel="noopener">Add to Chrome (free)</a>
         <a class="cta" href="#how">How it works <span aria-hidden="true">→</span></a>
       </div>
       <div class="works-in">
@@ -73,21 +141,16 @@
     <figure class="hero-shot">
       <div class="browser" aria-hidden="true"><span></span><span></span><span></span><em>nytimes.com</em></div>
       <picture>
-        <source type="image/avif" srcset="/img/blocked-page-800.avif 800w, /img/blocked-page-1280.avif 1280w" sizes="(min-width: 900px) 50vw, 100vw">
-        <source type="image/webp" srcset="/img/blocked-page-800.webp 800w, /img/blocked-page-1280.webp 1280w" sizes="(min-width: 900px) 50vw, 100vw">
-        <img src="/img/blocked-page-800.jpg" width="1280" height="800" alt="The NoNews blocked page: “You were about to read the news. NoNews stopped nytimes.com before it could take your attention.”" fetchpriority="high" decoding="async">
+        <source media="(prefers-color-scheme: dark)" type="image/avif" srcset="/img/blocked-page-crop-dark.avif">
+        <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="/img/blocked-page-crop-dark.webp">
+        <source media="(prefers-color-scheme: dark)" srcset="/img/blocked-page-crop-dark.jpg">
+        <source type="image/avif" srcset="/img/blocked-page-crop.avif">
+        <source type="image/webp" srcset="/img/blocked-page-crop.webp">
+        <img src="/img/blocked-page-crop.jpg" width="808" height="746" alt="The NoNews blocked page: “You were about to read the news. NoNews stopped nytimes.com before it could take your attention.”" fetchpriority="high" decoding="async">
       </picture>
     </figure>
   </section>
 
-  <section class="stats" aria-label="NoNews at a glance">
-    <ul class="wrap stat-row">
-      <li><strong>{{SITE_COUNT}}+</strong><span>news sites blocked</span></li>
-      <li><strong>0</strong><span>servers, accounts or trackers</span></li>
-      <li><strong>6</strong><span>browsers today, more coming</span></li>
-      <li><strong>2013</strong><span>first released</span></li>
-    </ul>
-  </section>
 
   <section class="band band-navy" id="how" aria-labelledby="how-h">
     <div class="wrap">
@@ -132,7 +195,7 @@
     <div class="wrap two-col">
       <div>
         <p class="eyebrow">Why</p>
-        <h2 id="why-h">The news is designed to grab you.</h2>
+        <h2 id="why-h">The news is built to grab you. NoNews lets go.</h2>
       </div>
       <div>
         <blockquote class="pull">
@@ -159,7 +222,7 @@
       <div>
         <p class="body-lg">NoNews uses your browser’s built-in blocking rules. The browser checks each address against the list on your machine; NoNews never sees your history, and there is no server to send it to.</p>
         <ul class="dash-list">
-          <li>No accounts, no tracking, no analytics, no ads</li>
+          <li>No accounts, no tracking, no analytics, and no ads</li>
           <li>The blocked page lives inside the extension, not on a website</li>
           <li>Open source: read every line on <a href="https://github.com/JDStraughan/nonews">GitHub</a></li>
         </ul>
@@ -174,15 +237,19 @@
       <div class="faq">
         <details>
           <summary>Which sites does NoNews block?</summary>
-          <p>About {{SITE_COUNT}} news outlets and news aggregators: national, local, business, international and tech news. It doesn’t block search engines, email, social networks, Wikipedia, sports leagues or weather. To check a specific site, open NoNews settings and use “Is a site blocked?” The full list is on <a href="https://github.com/JDStraughan/nonews/tree/master/data">GitHub</a>.</p>
+          <p>About {{SITE_COUNT}} news outlets and news aggregators: national, local, business, international, and tech news. It doesn’t block search engines, email, social networks, Reddit, YouTube, Wikipedia, sports, or weather. Want Reddit gone too? Add it under “Also block” in settings. To look up a specific site, use the <a href="/check">site checker</a>. The full list is on <a href="https://github.com/JDStraughan/nonews/tree/master/data">GitHub</a>.</p>
         </details>
         <details>
           <summary>Can I still read a blocked site?</summary>
-          <p>Yes. On the blocked page, choose “Open for 10 minutes” to let just that site through, or snooze NoNews for 15 minutes. To unblock a site for good, add it to your allow list in settings.</p>
+          <p>Yes. On the blocked page, choose “Open for 10 minutes” to let just that site through, or snooze NoNews for 15 minutes (or an hour from the toolbar). To unblock a site for good, add it to your allow list in settings.</p>
+        </details>
+        <details>
+          <summary>What if I actually need the news?</summary>
+          <p>You’ll still hear about anything big. NoNews just stops the constant drip. Open one site for 10 minutes, snooze for 15 minutes or an hour, or always allow the one source you trust.</p>
         </details>
         <details>
           <summary>Does NoNews track what I browse?</summary>
-          <p>No. It has no servers, no accounts and no analytics. Chrome does the matching locally, and the only things NoNews stores are your settings, snooze timer and a count of headlines dodged. Read the <a href="/privacy">privacy policy</a>.</p>
+          <p>No. It has no servers, no accounts, and no analytics. Your browser does the matching locally, and the only things NoNews stores are your settings, snooze timer, 10-minute passes, and a count of headlines dodged. Read the <a href="/privacy">privacy policy</a>.</p>
         </details>
         <details>
           <summary>Why does Chrome say it can “read and change” site data?</summary>
@@ -190,7 +257,11 @@
         </details>
         <details>
           <summary>Which browsers does NoNews work in?</summary>
-          <p>Chrome, Microsoft Edge, Brave, Opera, Vivaldi and Ecosia, all from the Chrome Web Store. Firefox and Safari versions are coming soon; <a href="https://github.com/JDStraughan/nonews">watch the project on GitHub</a> to hear when they ship.</p>
+          <p>Chrome, Microsoft Edge, Brave, Opera, Vivaldi, and Ecosia, all from the Chrome Web Store. Firefox and Safari versions are coming soon; <a href="https://github.com/JDStraughan/nonews/releases">watch releases on GitHub</a> to hear when they ship. NoNews is for desktop browsers; phones don’t run extensions like this.</p>
+        </details>
+        <details>
+          <summary>Is it really free?</summary>
+          <p>Yes. No trial, no premium tier, no ads. NoNews is open source, and every line is on <a href="https://github.com/JDStraughan/nonews">GitHub</a>.</p>
         </details>
         <details>
           <summary>A site is blocked that shouldn’t be, or missing.</summary>
@@ -203,7 +274,7 @@
   <section class="band band-navy closing" aria-labelledby="close-h">
     <div class="wrap join-inner">
       <h2 id="close-h">Take your attention back.</h2>
-      <p class="lead">Free, private, and one click to install.</p>
+      <p class="lead">Free, private, and one click away from a quieter day.</p>
       <p><a class="btn-solid btn-light" data-cta="close" href="{{STORE_URL}}" rel="noopener">Add NoNews to Chrome</a></p>
     </div>
   </section>
@@ -214,6 +285,20 @@
 <script>
 (function () {
   var ua = navigator.userAgent, b = "chrome";
+  // Phones and tablets can't run desktop extensions: offer to send the link to a computer instead.
+  if (/Android|iPhone|iPad|iPod|Mobile/.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(ua))) {
+    document.querySelectorAll("[data-cta]").forEach(function (a) {
+      a.textContent = "Email yourself the link";
+      a.href = "mailto:?subject=" + encodeURIComponent("NoNews for my computer") + "&body=" + encodeURIComponent("Install NoNews on a desktop browser: https://nonews.info/");
+      a.removeAttribute("rel");
+    });
+    var note = document.createElement("p");
+    note.className = "fineprint";
+    note.textContent = "NoNews runs in desktop browsers. Send yourself the link and install it on your computer.";
+    var pair = document.querySelector(".hero .cta-pair");
+    if (pair) pair.insertAdjacentElement("afterend", note);
+    return;
+  }
   if (/Firefox\//.test(ua)) b = "firefox";
   else if (/Edg\//.test(ua)) b = "edge";
   else if (/OPR\//.test(ua)) b = "opera";
@@ -228,10 +313,10 @@
   var live = tile.classList.contains("is-live");
   document.querySelectorAll("[data-cta]").forEach(function (a) {
     if (live) {
-      a.textContent = "Add to " + name + (a.getAttribute("data-cta") === "hero" ? ", it’s free" : "");
+      a.textContent = "Add to " + name + (a.getAttribute("data-cta") === "hero" ? " (free)" : "");
     } else {
       a.textContent = name + " version coming soon";
-      a.href = "#browsers";
+      a.href = "https://github.com/JDStraughan/nonews/releases";
       a.removeAttribute("rel");
     }
   });

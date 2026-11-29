@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NoNews is on | NoNews</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#003f5e">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#003f5e" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1417" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
-<link rel="stylesheet" href="/styles.css?v=4135bbb7ff">
+<link rel="stylesheet" href="/styles.css?v=7646e0099a">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -32,20 +34,20 @@
   <article class="wrap prose">
     <p class="eyebrow">Welcome</p>
     <h1>NoNews is on.</h1>
-    <p class="lead">From now on, news sites get a calm page instead of a headline. Three things worth knowing:</p>
+    <p class="lead">From now on, news sites get a calm page instead of a headline. Four things worth knowing:</p>
     <ol class="steps">
       <li>
         <span class="num" aria-hidden="true">01</span>
         <div>
           <h2>Pin it.</h2>
-          <p>Click the puzzle piece in Chrome’s toolbar, then the pin next to NoNews. The icon shows <strong>zz</strong> while NoNews is snoozing.</p>
+          <p id="pin-help">Click the puzzle piece in your browser’s toolbar, then the pin next to NoNews. The icon shows <strong>zz</strong> while NoNews is snoozing.</p>
         </div>
       </li>
       <li>
         <span class="num" aria-hidden="true">02</span>
         <div>
           <h2>Try it.</h2>
-          <p>Open a news site in a new tab and see what happens. You can always get through: open one site for 10 minutes, or snooze for 15.</p>
+          <p>Open a news site and watch nothing happen. Nicely. You can always get through: open one site for 10 minutes, or snooze for 15.</p>
           <p><a class="cta" href="https://www.cnn.com/" target="_blank" rel="noopener">Try cnn.com <span aria-hidden="true">→</span></a></p>
         </div>
       </li>
@@ -53,7 +55,22 @@
         <span class="num" aria-hidden="true">03</span>
         <div>
           <h2>Make it yours.</h2>
-          <p>Right-click the NoNews icon and choose <strong>Options</strong> to always allow the sources you trust or block the sites that still get to you.</p>
+          <p>Click the NoNews icon and choose <strong>Settings</strong> to always allow the sources you trust or block the sites that still get to you.</p>
+        </div>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">04</span>
+        <div>
+          <h2>Pass it on.</h2>
+          <p>Know someone who checks the headlines before they check in with their family? Send them NoNews. It’s free, and it stays that way.</p>
+          <ul class="share-row" aria-label="Share NoNews">
+            <li><button class="cta share-copy" type="button" data-url="https://nonews.info/">Copy link</button></li>
+            <li><a class="cta" href="mailto:?subject=No%20news%20is%20good%20news&amp;body=I%E2%80%99ve%20been%20using%20NoNews%2C%20a%20free%20extension%20that%20blocks%20news%20sites.%20https%3A%2F%2Fnonews.info%2F">Email</a></li>
+            <li><a class="cta" href="https://bsky.app/intent/compose?text=No%20news%20is%20good%20news.%20NoNews%20blocks%20news%20sites%20and%20shows%20a%20calm%20page%20instead%3A%20https%3A%2F%2Fnonews.info%2F" target="_blank" rel="noopener">Bluesky</a></li>
+            <li><a class="cta" href="https://x.com/intent/post?text=No%20news%20is%20good%20news.%20NoNews%20blocks%20news%20sites%20and%20shows%20a%20calm%20page%20instead.&amp;url=https%3A%2F%2Fnonews.info%2F" target="_blank" rel="noopener">X</a></li>
+            <li><a class="cta" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fnonews.info%2F" target="_blank" rel="noopener">LinkedIn</a></li>
+          </ul>
+          <p class="small muted">Liking it after a week? A <a href="https://chromewebstore.google.com/detail/fnikidjfogfllkinoahanihoddalbhil/reviews" target="_blank" rel="noopener">short review</a> helps other people find it.</p>
         </div>
       </li>
     </ol>
@@ -68,7 +85,7 @@
     <div class="footer-copy">
       <p class="footer-name">A project of Jason Straughan</p>
       <p class="footer-cred">Executive Coach &amp; Vistage Chair, San Antonio</p>
-      <p><a href="https://jdstraughan.com/">JDStraughan.com</a> · <a href="https://github.com/JDStraughan/nonews">Source on GitHub</a> · <a href="/privacy">Privacy</a></p>
+      <p><a href="https://jdstraughan.com/">JDStraughan.com</a> · <a href="/check">Is a site blocked?</a> · <a href="https://github.com/JDStraughan/nonews">Source on GitHub</a> · <a href="/privacy">Privacy</a></p>
     </div>
   </div>
   <div class="wrap footer-bar">
@@ -76,5 +93,20 @@
   </div>
 </footer>
 
+<script>
+(function () {
+  var ua = navigator.userAgent, help = document.getElementById("pin-help");
+  if (help) {
+    if (/Edg\//.test(ua)) help.innerHTML = "Click the puzzle piece (Extensions) in Edge’s toolbar, then the eye icon next to NoNews to show it. The icon shows <strong>zz</strong> while NoNews is snoozing.";
+    else if (/OPR\//.test(ua)) help.innerHTML = "Click the cube (Extensions) in Opera’s sidebar or toolbar, then the pin next to NoNews. The icon shows <strong>zz</strong> while NoNews is snoozing.";
+  }
+  document.querySelectorAll(".share-copy").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var done = function () { b.textContent = "Link copied"; setTimeout(function () { b.textContent = "Copy link"; }, 2000); };
+      if (navigator.clipboard) navigator.clipboard.writeText(b.getAttribute("data-url")).then(done, function () {});
+    });
+  });
+})();
+</script>
 </body>
 </html>
