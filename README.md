@@ -50,6 +50,15 @@ cd extension && zip -qr -X ../dist/nonews-$(jq -r .version manifest.json).zip . 
 
 To try it by hand, open `chrome://extensions`, turn on Developer mode, choose **Load unpacked**, and select the `extension/` folder.
 
+### Publish to the Chrome Web Store
+
+```bash
+python3 scripts/package.py                 # builds dist/nonews-chrome-<version>.zip
+node scripts/cws-publish.mjs --publish     # upload and submit for review
+```
+
+Credentials live in `~/.config/nonews/cws.env`, created once by `node scripts/cws-auth.mjs <client_secret.json>` (OAuth client in the "NoNews Publishing" Google Cloud project). The listing text and screenshots aren't in the API; edit those in the dashboard.
+
 ## Website
 
 ```bash
