@@ -93,7 +93,7 @@
           "name": "Which browsers does NoNews work in?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Chrome, Microsoft Edge, Brave, Opera, Vivaldi, and Ecosia, all from the Chrome Web Store. Firefox and Safari versions are coming soon; watch releases on GitHub to hear when they ship. NoNews is for desktop browsers; phones don’t run extensions like this."
+            "text": "Chrome, Microsoft Edge, Brave, Opera, Vivaldi, and Ecosia from the Chrome Web Store, and Firefox from Firefox Add-ons. A Safari version is coming soon; watch releases on GitHub to hear when it ships. NoNews is for desktop browsers; phones don’t run extensions like this."
           }
         },
         {
@@ -257,7 +257,7 @@
         </details>
         <details>
           <summary>Which browsers does NoNews work in?</summary>
-          <p>Chrome, Microsoft Edge, Brave, Opera, Vivaldi, and Ecosia, all from the Chrome Web Store. Firefox and Safari versions are coming soon; <a href="https://github.com/JDStraughan/nonews/releases">watch releases on GitHub</a> to hear when they ship. NoNews is for desktop browsers; phones don’t run extensions like this.</p>
+          <p>Chrome, Microsoft Edge, Brave, Opera, Vivaldi, and Ecosia from the Chrome Web Store, and Firefox from <a href="https://addons.mozilla.org/firefox/addon/nonews/">Firefox Add-ons</a>. A Safari version is coming soon; <a href="https://github.com/JDStraughan/nonews/releases">watch releases on GitHub</a> to hear when it ships. NoNews is for desktop browsers; phones don’t run extensions like this.</p>
         </details>
         <details>
           <summary>Is it really free?</summary>
@@ -314,6 +314,7 @@
   document.querySelectorAll("[data-cta]").forEach(function (a) {
     if (live) {
       a.textContent = "Add to " + name + (a.getAttribute("data-cta") === "hero" ? " (free)" : "");
+      a.href = tile.href;
     } else {
       a.textContent = name + " version coming soon";
       a.href = "https://github.com/JDStraughan/nonews/releases";

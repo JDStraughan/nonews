@@ -13,7 +13,7 @@
 - No servers, no accounts, no analytics, and no ads. Nothing you browse is sent anywhere.
 
 ## Browsers
-- Chrome, Microsoft Edge, Brave, Opera, Vivaldi, and Ecosia (all via the Chrome Web Store). Firefox and Safari versions are coming.
+- Chrome, Microsoft Edge, Brave, Opera, Vivaldi, and Ecosia (all via the Chrome Web Store), and Firefox (via Firefox Add-ons: https://addons.mozilla.org/firefox/addon/nonews/). A Safari version is coming.
 - Desktop only.
 
 ## Links
