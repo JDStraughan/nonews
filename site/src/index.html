@@ -6,9 +6,9 @@
 <title>NoNews: Block news sites, get your attention back</title>
 <meta name="description" content="NoNews blocks {{SITE_COUNT}}+ news sites and shows a calm page instead. A free, private extension for Chrome, Edge, Brave, and more. Easy to snooze.">
 <link rel="canonical" href="https://nonews.info/">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#003f5e" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d1417" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<meta name="theme-color" content="#003f5e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NoNews">
 <meta property="og:url" content="https://nonews.info/">
@@ -141,9 +141,6 @@
     <figure class="hero-shot">
       <div class="browser" aria-hidden="true"><span></span><span></span><span></span><em>nytimes.com</em></div>
       <picture>
-        <source media="(prefers-color-scheme: dark)" type="image/avif" srcset="/img/blocked-page-crop-dark.avif">
-        <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="/img/blocked-page-crop-dark.webp">
-        <source media="(prefers-color-scheme: dark)" srcset="/img/blocked-page-crop-dark.jpg">
         <source type="image/avif" srcset="/img/blocked-page-crop.avif">
         <source type="image/webp" srcset="/img/blocked-page-crop.webp">
         <img src="/img/blocked-page-crop.jpg" width="808" height="746" alt="The NoNews blocked page: “You were about to read the news. NoNews stopped nytimes.com before it could take your attention.”" fetchpriority="high" decoding="async">
@@ -184,7 +181,7 @@
           <p class="eyebrow">Your browser</p>
           <h2 id="browsers-h">Works where you browse.</h2>
         </div>
-        <p class="body-lg">NoNews runs in Chrome and every major Chromium browser, all from the Chrome Web Store. Versions for Firefox and Safari are on the way.</p>
+        <p class="body-lg">NoNews runs in Chrome and every major Chromium browser from the Chrome Web Store, and in Firefox from Firefox Add-ons. A Safari version is on the way.</p>
       </div>
       {{BROWSER_GRID}}
       <p class="grid-note">Opera needs its free “Install Chrome Extensions” add-on first. Browser names and logos belong to their owners.</p>

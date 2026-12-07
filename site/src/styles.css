@@ -16,7 +16,7 @@
   --grey: #cacac8;
   --mist: #eceeef;
   --white: #ffffff;
-  /* Semantic tokens (swapped in dark mode) */
+  /* Semantic tokens */
   --bg: #ffffff;
   --surface: var(--mist);
   --heading: var(--navy);
@@ -28,7 +28,7 @@
   --soon-stripe: rgba(0,63,94,.025);
   --header-bg: rgba(255,255,255,.96);
   --shadow: rgba(0, 30, 45, .55);
-  color-scheme: light dark;
+  color-scheme: only light;
   --serif: "Cormorant", "Cormorant Garamond", Garamond, "Times New Roman", serif;
   --sans: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
   --wrap: 1180px;
@@ -36,26 +36,10 @@
   --section: clamp(72px, 10vw, 128px);
 }
 
+/* Light only, always. The site has no dark theme, and this rule tells dark-mode
+   extensions (Noir, Dark Reader) the page already handles dark mode, so they leave it alone. */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0d1417;
-    --mist: #131c21;
-    --surface: #131c21;
-    --ink: #dfe3e5;
-    --charcoal: #b9c0c4;
-    --muted: #8e979c;
-    --grey: #27323a;
-    --heading: #f1efe9;
-    --accent: #8fc0da;
-    --band: #003f5e;
-    --on-accent: #0d1417;
-    --footer: #080d10;
-    --soon: #4b575e;
-    --soon-stripe: rgba(255,255,255,.018);
-    --header-bg: rgba(13,20,23,.94);
-    --shadow: rgba(0, 0, 0, .7);
-  }
-  .hero-shot img, .wide-photo img { filter: brightness(.92); }
+  :root { color-scheme: only light; }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
