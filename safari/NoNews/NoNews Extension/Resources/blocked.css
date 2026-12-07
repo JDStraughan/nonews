@@ -29,3 +29,4 @@
 .maker-name { font: 600 1.2rem/1.2 var(--serif); color: var(--head); }
 .maker-cred { font: 500 10.5px/1.6 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px !important; }
 @media (max-width: 520px) { .maker { flex-direction: column; align-items: flex-start; } }
+.report { margin-top: 8px; }

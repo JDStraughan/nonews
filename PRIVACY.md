@@ -15,6 +15,10 @@ That's all. NoNews doesn't store or send your browsing history, the pages you vi
 
 NoNews gives Chrome a list of news domains using Chrome's `declarativeNetRequest` rules. Chrome compares each page you open against that list on your own machine. When a page matches, Chrome shows the NoNews blocked page, which is part of the extension itself, not a website. NoNews never sees the pages that don't match.
 
+### In Safari
+
+Safari's blocking rules can't handle a list this size, so the Safari version works differently. As each page starts to load, a small NoNews script in that tab asks NoNews's own background script, also on your Mac, whether the site is on the list. If it is, the tab switches to the NoNews blocked page. The address is checked and then forgotten: it never leaves your Mac, and NoNews doesn't read or change the page itself. In Safari, your allow and block lists are saved on this Mac.
+
 ## Permissions
 
 - **declarativeNetRequest and access to websites:** lets Chrome redirect a listed news page to the NoNews blocked page. NoNews doesn't read or change the content of any site.

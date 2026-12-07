@@ -5,7 +5,7 @@
   dist/nonews-edge-<v>.zip     Microsoft Edge Add-ons (same build as Chrome)
   dist/nonews-firefox-<v>.zip  Firefox Add-ons (AMO): event-page background + gecko settings
   dist/firefox/                unpacked Firefox build (for web-ext run/lint)
-  dist/safari/                 unpacked Safari build (input for Xcode's safari-web-extension-converter)
+  dist/safari/                 unpacked Safari build, also copied into safari/NoNews (Xcode)
 """
 import json, pathlib, shutil, zipfile
 
@@ -67,3 +67,17 @@ sf["browser_specific_settings"] = {"safari": {"strict_min_version": "17.0"}}
 # the top of background.js), so its build blocks from a document_start content script.
 sf["content_scripts"] = [{"matches": ["http://*/*", "https://*/*"], "js": ["guard.js"], "run_at": "document_start"}]
 build("safari", sf)
+
+# Keep the Xcode project in step: copy the Safari build into the extension target's
+# Resources and set the app and extension MARKETING_VERSION to the manifest version.
+xc = root / "safari" / "NoNews"
+res = xc / "NoNews Extension" / "Resources"
+if res.exists():
+    shutil.rmtree(res)
+shutil.copytree(dist / "safari", res)
+proj = xc / "NoNews.xcodeproj" / "project.xcproj"
+import re
+text = proj.read_text()
+text = re.sub(r'"MARKETING_VERSION": "[^"]*"', f'"MARKETING_VERSION": "{version}"', text)
+proj.write_text(text)
+print(f"safari/NoNews synced to {version}")

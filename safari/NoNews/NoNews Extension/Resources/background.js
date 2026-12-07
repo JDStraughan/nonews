@@ -138,6 +138,9 @@ chrome.tabs.onUpdated.addListener(async (tabId, info) => {
 
 reconcile();
 
+// A plain goodbye page on uninstall: no parameters, nothing about the user.
+try { chrome.runtime.setUninstallURL?.("https://nonews.info/goodbye"); } catch {}
+
 chrome.runtime.onInstalled.addListener(async ({ reason }) => {
   await syncRules();
   if (reason === "install") {

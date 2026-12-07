@@ -1,0 +1,12 @@
+{
+  "name": "nonews",
+  "private": true,
+  "description": "Test and publishing tooling for NoNews. The extension itself has no dependencies.",
+  "scripts": {
+    "test": "node scripts/test-extension.mjs",
+    "test:firefox": "node scripts/test-firefox.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}
