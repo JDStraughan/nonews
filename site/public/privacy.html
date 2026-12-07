@@ -48,6 +48,9 @@
     <h2>How blocking works</h2>
     <p>NoNews gives Chrome a list of news domains using Chrome’s <em>declarativeNetRequest</em> rules. Chrome compares each page you open against that list on your own machine. When a page matches, Chrome shows the NoNews blocked page, which is part of the extension itself, not a website. NoNews never sees the pages that don’t match.</p>
 
+    <h3>In Safari</h3>
+    <p>Safari’s blocking rules can’t handle a list this size, so the Safari version works differently. As each page starts to load, a small NoNews script in that tab asks NoNews’s own background script, also on your Mac, whether the site is on the list. If it is, the tab switches to the NoNews blocked page. The address is checked and then forgotten: it never leaves your Mac, and NoNews doesn’t read or change the page itself. In Safari, your allow and block lists are saved on this Mac.</p>
+
     <h2>Permissions</h2>
     <ul>
       <li><strong>declarativeNetRequest and access to websites:</strong> lets Chrome redirect a listed news page to the NoNews blocked page. NoNews doesn’t read or change the content of any site.</li>
