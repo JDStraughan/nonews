@@ -4,6 +4,7 @@
 //   node scripts/amo-publish.mjs --listing      set name, summary, description, categories, URLs, icon, screenshots
 //   node scripts/amo-publish.mjs --screenshots  upload only the missing screenshots
 //   node scripts/amo-publish.mjs --publish      upload dist/nonews-firefox-<ver>.zip as a new listed version
+//   node scripts/amo-publish.mjs --replace-screenshot <file>  swap one screenshot
 //   node scripts/amo-publish.mjs --status       print listing status and versions
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -89,6 +90,17 @@ if (arg === "--status") {
     await api("POST", `/addons/addon/${GUID}/previews/`, fileForm("image", path.join(root, "store", s), { position: String(i) }));
     console.log("preview", s);
   }
+} else if (arg === "--replace-screenshot") {
+  // Swap one listing screenshot for a regenerated file: --replace-screenshot store/screenshot-3-snooze.png
+  const file = path.resolve(process.argv[3]);
+  const names = ["screenshot-1-blocked.png", "screenshot-2-settings.png", "screenshot-3-snooze.png", "screenshot-4-dark.png"];
+  const pos = names.indexOf(path.basename(file));
+  if (pos < 0) throw new Error("not one of " + names.join(", "));
+  const previews = (await api("GET", `/addons/addon/${GUID}/`)).previews || [];
+  const old = previews.find((p) => p.position === pos) ?? previews[pos];
+  await api("POST", `/addons/addon/${GUID}/previews/`, fileForm("image", file, { position: String(pos) }));
+  if (old) await api("DELETE", `/addons/addon/${GUID}/previews/${old.id}/`);
+  console.log("replaced", path.basename(file), old ? `(old preview ${old.id})` : "");
 } else if (arg === "--publish") {
   const zip = path.join(root, `dist/nonews-firefox-${version}.zip`);
   let up = await api("POST", "/addons/upload/", fileForm("upload", zip, { channel: "listed" }));
