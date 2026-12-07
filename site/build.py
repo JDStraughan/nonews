@@ -31,7 +31,7 @@ BROWSERS = [
     ("ecosia",  "Ecosia",           "Chrome Web Store",                     store_url),
     ("opera",   "Opera",            "Chrome Web Store",                     store_url),
     ("vivaldi", "Vivaldi",          "Chrome Web Store",                     store_url),
-    ("firefox", "Firefox",          "Firefox Add-ons",                      None),
+    ("firefox", "Firefox",          "Firefox Add-ons",                      "https://addons.mozilla.org/firefox/addon/nonews/"),
     ("safari",  "Safari",           "Mac App Store",                        None),
 ]
 logo = {k: (src / "_logos" / f"{k}.path").read_text().strip() for k, *_ in BROWSERS}
@@ -114,7 +114,7 @@ for name in ("_redirects", "robots.txt", "sitemap.xml", "site.webmanifest"):
 - No servers, no accounts, no analytics, and no ads. Nothing you browse is sent anywhere.
 
 ## Browsers
-- Chrome, Microsoft Edge, Brave, Opera, Vivaldi, and Ecosia (all via the Chrome Web Store). Firefox and Safari versions are coming.
+- Chrome, Microsoft Edge, Brave, Opera, Vivaldi, and Ecosia (all via the Chrome Web Store), and Firefox (via Firefox Add-ons: https://addons.mozilla.org/firefox/addon/nonews/). A Safari version is coming.
 - Desktop only.
 
 ## Links
